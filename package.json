@@ -47,19 +47,19 @@
     "@actions/core": "^3.0.1",
     "cac": "^7.1.0",
     "execa": "^10.2.1",
-    "verdaccio": "^7.1.0",
-    "verdaccio-auth-memory": "^13.1.7"
+    "verdaccio": "^7.2.1",
+    "verdaccio-auth-memory": "^13.1.10"
   },
   "devDependencies": {
     "@antfu/ni": "^30.6.0",
     "@eslint/js": "^10.0.1",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "eslint": "^10.14.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-n": "^18.5.0",
     "jiti": "^2.7.0",
     "lint-staged": "^17.6.0",
     "prettier": "3.9.10",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.7",
     "simple-git-hooks": "^2.14.0",
     "tsx": "^4.23.15",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
@@ -68,7 +68,7 @@
   },
   "pnpm": {
     "overrides": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.7",
+      "minimatch@>=7.0.0 <11.0.25": "^11.0.25",
       "ajv@8.17.1": "8.20.0"
     },
     "onlyBuiltDependencies": [

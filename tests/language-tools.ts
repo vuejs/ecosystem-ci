@@ -15,12 +15,13 @@ export async function test(options: RunOptions) {
 		test: 'test',
 		overrideVueVersion: '@^3.5.2',
 		patchFiles: {
-			// Exclude tests which rely on TypeScript's module resolution
-			// and get polluted by ecosystem-ci's node_modules
-			'vitest.config.ts': (content) => {
+			// Keep ecosystem-ci's dependencies out of TypeScript auto-imports.
+			'packages/language-server/tests/completions.spec.ts': (content) => {
+				if (content.includes('autoImportFileExcludePatterns:')) return content
+				const exclude = path.join(options.root, 'node_modules', '**')
 				return content.replace(
-					/test:\s*\{/,
-					`test: {\n\t\ttestNamePattern: /^(?!Auto import|#5847|"Add import")/,`,
+					'includeCompletionsForModuleExports: true,',
+					`$&\n\t\t\t\tautoImportFileExcludePatterns: [${JSON.stringify(exclude)}],`,
 				)
 			},
 			'package.json': (content) => {
